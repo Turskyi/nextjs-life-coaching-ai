@@ -1,4 +1,5 @@
 import { GoogleGenerativeAI } from '@google/generative-ai';
+import { AI_MODELS } from './models';
 
 const apiKey = process.env.GEMINI_API_KEY;
 
@@ -11,7 +12,7 @@ const genAI = new GoogleGenerativeAI(apiKey);
 export default genAI;
 
 export async function getGeminiChatStream(messages: any[]) {
-  const model = genAI.getGenerativeModel({ model: 'gemini-3.5-flash-lite' });
+  const model = genAI.getGenerativeModel({ model: AI_MODELS.GEMINI.ID });
 
   // Convert standard messages to Gemini format
   const systemInstruction = messages.find((m) => m.role === 'system')?.content;
@@ -23,7 +24,7 @@ export async function getGeminiChatStream(messages: any[]) {
     }));
 
   const modelWithSystem = genAI.getGenerativeModel({
-    model: 'gemini-3.5-flash-lite',
+    model: AI_MODELS.GEMINI.ID,
     systemInstruction: systemInstruction,
   });
 
@@ -36,7 +37,7 @@ export async function getEmbedding(text: string) {
   // Using gemini-embedding-001 as it is the stable model available in 2026.
   // Note: This model produces 3072 dimensions by default.
   // We truncate to 1536 dimensions to match the user's current Pinecone index.
-  const model = genAI.getGenerativeModel({ model: 'gemini-embedding-001' });
+  const model = genAI.getGenerativeModel({ model: AI_MODELS.GEMINI.EMBEDDING });
   const result = await model.embedContent(text);
   const embedding = result.embedding.values;
 

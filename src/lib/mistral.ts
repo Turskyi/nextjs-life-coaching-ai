@@ -1,4 +1,5 @@
 import { Mistral } from '@mistralai/mistralai';
+import { AI_MODELS } from './models';
 
 const apiKey = process.env.MISTRAL_API_KEY;
 
@@ -12,7 +13,7 @@ export default mistral;
 
 export async function getMistralChatStream(messages: any[]) {
   return mistral.chat.stream({
-    model: 'mistral-small-latest',
+    model: AI_MODELS.MISTRAL.ID,
     messages,
   });
 }

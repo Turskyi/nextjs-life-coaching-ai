@@ -1,4 +1,5 @@
 import Groq from 'groq-sdk';
+import { AI_MODELS } from './models';
 
 const apiKey = process.env.GROQ_API_KEY;
 
@@ -12,7 +13,7 @@ export default groq;
 
 export async function getGroqChatStream(messages: any[]) {
   return groq.chat.completions.create({
-    model: 'qwen/qwen3.6-27b',
+    model: AI_MODELS.GROQ.ID,
     stream: true,
     messages,
   });

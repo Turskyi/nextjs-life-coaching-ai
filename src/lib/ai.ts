@@ -8,6 +8,7 @@ import {
 import { getGroqChatStream } from './groq';
 import { getMistralChatStream } from './mistral';
 import { getGeminiChatStream } from './gemini';
+import { AI_MODELS } from './models';
 
 export async function generateChatResponse(messages: any[]) {
   const data = new StreamData();
@@ -20,7 +21,7 @@ export async function generateChatResponse(messages: any[]) {
       GroqStream,
       data,
     );
-    data.append({ model: 'Groq: Qwen 32B' });
+    data.append({ model: AI_MODELS.GROQ.LABEL });
     return new StreamingTextResponse(stream, {}, data);
   } catch (groqError) {
     console.error('Groq failed or empty:', groqError);
@@ -32,7 +33,7 @@ export async function generateChatResponse(messages: any[]) {
         MistralStream,
         data,
       );
-      data.append({ model: 'Mistral Small' });
+      data.append({ model: AI_MODELS.MISTRAL.LABEL });
       return new StreamingTextResponse(stream, {}, data);
     } catch (mistralError) {
       console.error('Mistral failed or empty:', mistralError);
@@ -44,7 +45,7 @@ export async function generateChatResponse(messages: any[]) {
           GoogleGenerativeAIStream,
           data,
         );
-        data.append({ model: 'Gemini 1.5 Flash' });
+        data.append({ model: AI_MODELS.GEMINI.LABEL });
         return new StreamingTextResponse(stream, {}, data);
       } catch (geminiError) {
         console.error('Gemini failed or empty:', geminiError);
