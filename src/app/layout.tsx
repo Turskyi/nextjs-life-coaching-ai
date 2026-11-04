@@ -23,6 +23,24 @@ export default function RootLayout({
   return (
     <ClerkProvider>
       <html lang="en">
+        <head>
+          {/* Google tag (gtag.js) */}
+          <script
+            async
+            src="https://www.googletagmanager.com/gtag/js?id=G-Y6H089C29H"
+          ></script>
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `
+                window.dataLayer = window.dataLayer || [];
+                function gtag(){dataLayer.push(arguments);}
+                gtag('js', new Date());
+
+                gtag('config', 'G-Y6H089C29H');
+              `,
+            }}
+          ></script>
+        </head>
         <body className={inter.className}>
           <ThemeProvider attribute="class">{children}</ThemeProvider>
         </body>
