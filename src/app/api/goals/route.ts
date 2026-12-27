@@ -38,14 +38,24 @@ export async function GET(request: NextRequest) {
       where: { userId },
     });
 
-    return NextResponse.json({ goals: goals, totalPages });
+    const normalizedGoals = goals.map((g) => ({
+      ...g,
+      content: g.content ?? '',
+    }));
+
+    return NextResponse.json({ goals: normalizedGoals, totalPages });
   } else {
     const allGoals = await prisma.goal.findMany({
       orderBy: { id: 'desc' },
       where: { userId },
     });
 
-    return NextResponse.json({ goals: allGoals });
+    const normalizedGoals = allGoals.map((g) => ({
+      ...g,
+      content: g.content ?? '',
+    }));
+
+    return NextResponse.json({ goals: normalizedGoals });
   }
 }
 
@@ -76,7 +86,10 @@ export async function POST(req: Request) {
 
     const goal = await createGoal({ title, content, userId });
 
-    return Response.json({ goal }, { status: 201 });
+    return Response.json(
+      { goal: { ...goal, content: goal.content ?? '' } },
+      { status: 201 },
+    );
   } catch (error) {
     console.error(error);
     return Response.json(
@@ -125,7 +138,7 @@ export async function PUT(req: Request) {
         where: { id },
         data: {
           title,
-          content,
+          content: content?.trim() || '',
         },
       });
 
@@ -140,7 +153,10 @@ export async function PUT(req: Request) {
       return updatedGoal;
     });
 
-    return Response.json({ updatedGoal: updatedGoal }, { status: 200 });
+    return Response.json(
+      { updatedGoal: { ...updatedGoal, content: updatedGoal.content ?? '' } },
+      { status: 200 },
+    );
   } catch (error) {
     console.error(error);
     return Response.json(
