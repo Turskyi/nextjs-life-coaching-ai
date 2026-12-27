@@ -9,15 +9,63 @@ import { getGroqChatStream } from './groq';
 import { getMistralChatStream } from './mistral';
 import { getGeminiChatStream } from './gemini';
 import { AI_MODELS } from './models';
+import { handleGoalCreationInChat } from './services/goals';
 
-export async function generateChatResponse(messages: any[]) {
+export async function generateChatResponse(messages: any[], userId?: string) {
   const data = new StreamData();
+
+  const preparedMessages = [...messages];
+
+  if (userId) {
+    const lastUserMessage = [...messages]
+      .reverse()
+      .find((m: any) => m.role === 'user')?.content;
+
+    if (lastUserMessage && typeof lastUserMessage === 'string') {
+      try {
+        const creationResult = await handleGoalCreationInChat(
+          lastUserMessage,
+          userId,
+        );
+
+        if (creationResult.goalCreated && creationResult.goal) {
+          data.append({
+            goalCreated: true,
+            goal: {
+              id: creationResult.goal.id,
+              title: creationResult.goal.title,
+              content: creationResult.goal.content,
+              userId: creationResult.goal.userId,
+              createdAt: creationResult.goal.createdAt.toISOString(),
+              updatedAt: creationResult.goal.updatedAt.toISOString(),
+            },
+          });
+
+          if (creationResult.systemNote) {
+            const systemMsgIndex = preparedMessages.findIndex(
+              (m: any) => m.role === 'system',
+            );
+            if (systemMsgIndex !== -1) {
+              preparedMessages[systemMsgIndex] = {
+                ...preparedMessages[systemMsgIndex],
+                content:
+                  preparedMessages[systemMsgIndex].content +
+                  creationResult.systemNote,
+              };
+            }
+          }
+        }
+      } catch (err) {
+        console.error('Error handling goal creation in chat:', err);
+      }
+    }
+  }
 
   try {
     // Primary: Groq
     console.log('Trying Groq...');
     const stream = await getValidatedStream(
-      getGroqChatStream(messages),
+      getGroqChatStream(preparedMessages),
       GroqStream,
       data,
     );
@@ -29,7 +77,7 @@ export async function generateChatResponse(messages: any[]) {
       // Fallback 1: Mistral
       console.log('Trying Mistral...');
       const stream = await getValidatedStream(
-        getMistralChatStream(messages),
+        getMistralChatStream(preparedMessages),
         MistralStream,
         data,
       );
@@ -41,7 +89,7 @@ export async function generateChatResponse(messages: any[]) {
         // Fallback 2: Gemini
         console.log('Trying Gemini...');
         const stream = await getValidatedStream(
-          getGeminiChatStream(messages),
+          getGeminiChatStream(preparedMessages),
           GoogleGenerativeAIStream,
           data,
         );

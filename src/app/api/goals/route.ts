@@ -1,6 +1,7 @@
 import { goalsIndex } from '@/lib/db/pinecone';
 import prisma from '@/lib/db/prisma';
 import { getEmbedding } from '@/lib/gemini';
+import { createGoal } from '@/lib/services/goals';
 import {
   createGoalSchema,
   deleteGoalSchema,
@@ -73,27 +74,7 @@ export async function POST(req: Request) {
       return Response.json({ error: 'Unauthorized (Θ︹Θ)ს' }, { status: 401 });
     }
 
-    const embedding = await getEmbeddingForGoal(title, content);
-
-    const goal = await prisma.$transaction(async (tx) => {
-      const goal = await tx.goal.create({
-        data: {
-          title,
-          content,
-          userId,
-        },
-      });
-
-      await goalsIndex.upsert([
-        {
-          id: goal.id,
-          values: embedding,
-          metadata: { userId },
-        },
-      ]);
-
-      return goal;
-    });
+    const goal = await createGoal({ title, content, userId });
 
     return Response.json({ goal }, { status: 201 });
   } catch (error) {

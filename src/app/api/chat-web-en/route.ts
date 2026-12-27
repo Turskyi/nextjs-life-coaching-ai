@@ -55,7 +55,10 @@ export async function POST(req: Request) {
       content: getChatPrompt('en', 'web', goalsContent),
     };
 
-    return await generateChatResponse([systemMessage, ...messagesTruncated]);
+    return await generateChatResponse(
+      [systemMessage, ...messagesTruncated],
+      userId || undefined,
+    );
   } catch (error) {
     console.error(error);
     return Response.json(

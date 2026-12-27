@@ -3,6 +3,7 @@ import { useUser } from '@clerk/nextjs';
 import { Message } from 'ai';
 import { useChat } from 'ai/react';
 import { Bot, Trash, XCircle } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from './ui/button';
@@ -53,6 +54,7 @@ function getRandomEmptyStateMessage() {
 }
 
 export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
+  const router = useRouter();
   const {
     messages,
     input,
@@ -70,6 +72,26 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
   const [emptyStateMessage, setEmptyStateMessage] = useState(
     'Ask the Life-Coach AI a question about your goals.',
   );
+  const [processedGoalIds, setProcessedGoalIds] = useState<Set<string>>(
+    new Set(),
+  );
+
+  useEffect(() => {
+    setEmptyStateMessage(getRandomEmptyStateMessage());
+  }, []);
+
+  useEffect(() => {
+    if (!data) return;
+    const createdGoalItem = data.find(
+      (d: any) =>
+        d?.goalCreated && d?.goal?.id && !processedGoalIds.has(d.goal.id),
+    ) as any;
+
+    if (createdGoalItem) {
+      setProcessedGoalIds((prev) => new Set(prev).add(createdGoalItem.goal.id));
+      router.refresh();
+    }
+  }, [data, router, processedGoalIds]);
 
   useEffect(() => {
     setEmptyStateMessage(getRandomEmptyStateMessage());
