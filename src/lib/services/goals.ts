@@ -21,7 +21,7 @@ export async function createGoal({ title, content, userId }: CreateGoalParams) {
     throw new Error('UserId is required to create a goal.');
   }
 
-  const trimmedContent = content?.trim();
+  const trimmedContent = content?.trim() || '';
   const textToEmbed = trimmedContent
     ? `${trimmedTitle}\n\n${trimmedContent}`
     : trimmedTitle;
@@ -32,7 +32,7 @@ export async function createGoal({ title, content, userId }: CreateGoalParams) {
     const createdGoal = await tx.goal.create({
       data: {
         title: trimmedTitle,
-        content: trimmedContent || undefined,
+        content: trimmedContent,
         userId: trimmedUserId,
       },
     });
