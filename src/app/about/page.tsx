@@ -10,6 +10,7 @@ import screenshot2 from '../../../screenshots/screen2.png';
 import screenshot3 from '../../../screenshots/screen3.png';
 import screenshot4 from '../../../screenshots/screen4.png';
 import screenshot5 from '../../../screenshots/screen5.png';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { constructMetadata } from '@/lib/seo';
 
@@ -23,19 +24,9 @@ export const metadata: Metadata = constructMetadata({
 export default function Page() {
   return (
     <div className="min-h-screen flex flex-col justify-between bg-background">
+      <Header lang="en" currentPath="/about" />
       <section className="space-y-6">
-        <div className="flex justify-start px-1 absolute left-1 top-2 sm:left-4 sm:top-4 sm:px-8">
-          <Link href="/">
-            <Image
-              src={logo}
-              alt={`${APP_NAME} Logo`}
-              width={50}
-              height={50}
-              className="rounded-full transition hover:opacity-80"
-            />
-          </Link>
-        </div>
-        <div className="container mx-auto p-4 mt-6 space-y-6 pt-4 sm:pt-0 max-w-4xl">
+        <div className="container mx-auto p-4 space-y-6 max-w-4xl">
           <div className="space-y-3 mt-8">
             <H1>Welcome to {APP_NAME}</H1>
             <p className="text-lg text-muted-foreground">
@@ -155,7 +146,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <Footer lang="en" />
+      <Footer lang="en" currentPath="/about" />
     </div>
   );
 }

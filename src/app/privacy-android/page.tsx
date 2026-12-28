@@ -3,6 +3,7 @@ import { H2 } from '@/components/ui/H2';
 import { Metadata } from 'next';
 import { APP_NAME, DEVELOPER_DOMAIN } from '../../../constants';
 import Link from 'next/link';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { constructMetadata } from '@/lib/seo';
 
@@ -18,6 +19,7 @@ const updateDate = 'September 2024';
 export default function Page() {
   return (
     <div className="min-h-screen flex flex-col justify-between bg-background">
+      <Header lang="en" currentPath="/privacy-android" />
       <section className="space-y-6">
         <div className="container mx-auto p-4 mt-6 space-y-6 max-w-4xl">
           <div className="space-y-3">
@@ -84,7 +86,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <Footer lang="en" />
+      <Footer lang="en" currentPath="/privacy-android" />
     </div>
   );
 }

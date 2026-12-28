@@ -11,6 +11,32 @@ interface MetadataOptions {
   noindex?: boolean;
 }
 
+export function getLanguageEquivalents(path: string): { enPath: string; ukPath: string } {
+  const cleanPath = path.length > 1 && path.endsWith('/') ? path.slice(0, -1) : path;
+
+  if (cleanPath === '/' || cleanPath === '/uk') {
+    return { enPath: '/', ukPath: '/uk' };
+  }
+
+  if (cleanPath === '/what-is-life-coaching' || cleanPath === '/uk/what-is-life-coaching') {
+    return { enPath: '/what-is-life-coaching', ukPath: '/uk/what-is-life-coaching' };
+  }
+
+  if (cleanPath === '/life-coaching-questions' || cleanPath === '/uk/life-coaching-questions') {
+    return { enPath: '/life-coaching-questions', ukPath: '/uk/life-coaching-questions' };
+  }
+
+  if (cleanPath === '/ai-life-coach' || cleanPath === '/uk/ai-life-coach') {
+    return { enPath: '/ai-life-coach', ukPath: '/uk/ai-life-coach' };
+  }
+
+  if (cleanPath.startsWith('/uk/')) {
+    return { enPath: '/', ukPath: cleanPath };
+  }
+
+  return { enPath: cleanPath, ukPath: '/uk' };
+}
+
 export function constructMetadata({
   title,
   description,
@@ -33,22 +59,7 @@ export function constructMetadata({
   }
 
   // Derive equivalent EN and UK paths for hreflang
-  let enPath = path;
-  let ukPath = path;
-
-  if (path === '/') {
-    enPath = '/';
-    ukPath = '/uk';
-  } else if (path === '/uk') {
-    enPath = '/';
-    ukPath = '/uk';
-  } else if (path.startsWith('/uk/')) {
-    enPath = path.replace(/^\/uk/, '');
-    ukPath = path;
-  } else {
-    enPath = path;
-    ukPath = `/uk${path}`;
-  }
+  const { enPath, ukPath } = getLanguageEquivalents(path);
 
   const enUrl = `${SITE_URL}${enPath === '/' ? '' : enPath}`;
   const ukUrl = `${SITE_URL}${ukPath}`;

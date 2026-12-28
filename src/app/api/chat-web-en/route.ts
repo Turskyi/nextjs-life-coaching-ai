@@ -36,23 +36,25 @@ export async function POST(req: Request) {
       },
     });
 
+    const lang = body.language === 'ua' || body.lang === 'ua' ? 'ua' : 'en';
+
     let goalsContent = relevantGoals
       .map((goal) => {
-        let goalText = `Title: ${goal.title}`;
+        let goalText = lang === 'ua' ? `Заголовок: ${goal.title}` : `Title: ${goal.title}`;
         if (goal.content) {
-          goalText += `\n\nContent:\n${goal.content}`;
+          goalText += lang === 'ua' ? `\n\nЗміст:\n${goal.content}` : `\n\nContent:\n${goal.content}`;
         }
         return goalText;
       })
       .join('\n\n');
 
     if (!goalsContent) {
-      goalsContent = getNoGoalsContent('en');
+      goalsContent = getNoGoalsContent(lang);
     }
 
     const systemMessage = {
       role: 'system',
-      content: getChatPrompt('en', 'web', goalsContent),
+      content: getChatPrompt(lang, 'web', goalsContent),
     };
 
     return await generateChatResponse(

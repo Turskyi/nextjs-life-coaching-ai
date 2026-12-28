@@ -1,12 +1,14 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { APP_NAME } from '../../constants';
+import LanguageSwitcher from './LanguageSwitcher';
 
 interface FooterProps {
   lang?: 'en' | 'ua';
+  currentPath?: string;
 }
 
-export default function Footer({ lang = 'en' }: FooterProps) {
+export default function Footer({ lang = 'en', currentPath = '/' }: FooterProps) {
   const isUa = lang === 'ua';
   const prefix = isUa ? '/uk' : '';
 
@@ -57,6 +59,8 @@ export default function Footer({ lang = 'en' }: FooterProps) {
             {isUa ? 'Про сервіс' : 'About'}
           </Link>
         </nav>
+
+        <LanguageSwitcher currentLang={lang} currentPath={currentPath} />
 
         <div className="flex flex-col items-center gap-3 md:flex-row md:justify-center">
           <span className="text-xs text-muted-foreground font-medium">

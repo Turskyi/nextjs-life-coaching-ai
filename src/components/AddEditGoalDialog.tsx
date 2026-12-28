@@ -4,6 +4,7 @@ import { Goal } from '@prisma/client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useForm } from 'react-hook-form';
+import { useLanguage } from '@/lib/useLanguage';
 import {
   Dialog,
   DialogContent,
@@ -35,6 +36,7 @@ export default function AddEditGoalDialog({
   goalToEdit: goalToEdit,
 }: AddEditGoalDialogProps) {
   const [deleteInProgress, setDeleteInProgress] = useState(false);
+  const { t } = useLanguage();
 
   const router = useRouter();
 
@@ -98,7 +100,11 @@ export default function AddEditGoalDialog({
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>{goalToEdit ? 'Edit Goal' : 'Add Goal'}</DialogTitle>
+          <DialogTitle>
+            {goalToEdit
+              ? t.addEditGoalDialog.editTitle
+              : t.addEditGoalDialog.addTitle}
+          </DialogTitle>
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-3">
@@ -107,9 +113,12 @@ export default function AddEditGoalDialog({
               name="title"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Goal title</FormLabel>
+                  <FormLabel>{t.addEditGoalDialog.titleLabel}</FormLabel>
                   <FormControl>
-                    <Input placeholder="Goal title" {...field} />
+                    <Input
+                      placeholder={t.addEditGoalDialog.titlePlaceholder}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -120,9 +129,12 @@ export default function AddEditGoalDialog({
               name="content"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Goal content</FormLabel>
+                  <FormLabel>{t.addEditGoalDialog.contentLabel}</FormLabel>
                   <FormControl>
-                    <Textarea placeholder="Goal content" {...field} />
+                    <Textarea
+                      placeholder={t.addEditGoalDialog.contentPlaceholder}
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -137,7 +149,7 @@ export default function AddEditGoalDialog({
                   onClick={deleteGoal}
                   type="button"
                 >
-                  Delete goal
+                  {t.addEditGoalDialog.deleteGoal}
                 </LoadingButton>
               )}
               <LoadingButton
@@ -145,7 +157,7 @@ export default function AddEditGoalDialog({
                 loading={form.formState.isSubmitting}
                 disabled={deleteInProgress}
               >
-                Submit
+                {t.addEditGoalDialog.submit}
               </LoadingButton>
             </DialogFooter>
           </form>

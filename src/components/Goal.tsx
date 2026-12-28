@@ -3,6 +3,7 @@
 import { Goal as GoalModel } from '@prisma/client';
 import { useState } from 'react';
 import AddEditGoalDialog from './AddEditGoalDialog';
+import { useLanguage } from '@/lib/useLanguage';
 import {
   Card,
   CardContent,
@@ -17,6 +18,7 @@ interface GoalProps {
 
 export default function Goal({ goal }: GoalProps) {
   const [showEditDialog, setShowEditDialog] = useState(false);
+  const { t } = useLanguage();
 
   const wasUpdated = goal.updatedAt > goal.createdAt;
 
@@ -39,7 +41,7 @@ export default function Goal({ goal }: GoalProps) {
           <CardTitle>{goal.title}</CardTitle>
           <CardDescription>
             {createdUpdatedAtTimestamp}
-            {wasUpdated && ' (updated)'}
+            {wasUpdated && ` (${t.goalCard.updated})`}
           </CardDescription>
         </CardHeader>
         <CardContent>

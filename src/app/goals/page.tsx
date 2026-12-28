@@ -1,4 +1,5 @@
 import Goal from '@/components/Goal';
+import EmptyGoalsMessage from '@/components/EmptyGoalsMessage';
 import prisma from '@/lib/db/prisma';
 import { auth } from '@clerk/nextjs/server';
 import { Metadata } from 'next';
@@ -20,11 +21,7 @@ export default async function GoalsPage() {
       {allGoals.map((goal) => (
         <Goal goal={goal} key={goal.id} />
       ))}
-      {allGoals.length === 0 && (
-        <div className="col-span-full text-center">
-          {"You don't have any goals yet. Why don't you create one?"}
-        </div>
-      )}
+      {allGoals.length === 0 && <EmptyGoalsMessage />}
     </div>
   );
 }

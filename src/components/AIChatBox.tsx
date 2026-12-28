@@ -8,6 +8,7 @@ import Image from 'next/image';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
+import { useLanguage } from '@/lib/useLanguage';
 
 interface AIChatBoxProps {
   open: boolean;
@@ -55,6 +56,8 @@ function getRandomEmptyStateMessage() {
 
 export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
   const router = useRouter();
+  const { lang, t } = useLanguage();
+
   const {
     messages,
     input,
@@ -64,21 +67,17 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
     isLoading,
     error,
     data,
-  } = useChat({ api: 'api/chat-web-en' });
+  } = useChat({
+    api: '/api/chat-web-en',
+    body: { language: lang },
+  });
 
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
   const [placeholder, setPlaceholder] = useState(getRandomPlaceholder());
-  const [emptyStateMessage, setEmptyStateMessage] = useState(
-    'Ask the Life-Coach AI a question about your goals.',
-  );
   const [processedGoalIds, setProcessedGoalIds] = useState<Set<string>>(
     new Set(),
   );
-
-  useEffect(() => {
-    setEmptyStateMessage(getRandomEmptyStateMessage());
-  }, []);
 
   useEffect(() => {
     if (!data) return;
@@ -92,10 +91,6 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
       router.refresh();
     }
   }, [data, router, processedGoalIds]);
-
-  useEffect(() => {
-    setEmptyStateMessage(getRandomEmptyStateMessage());
-  }, []);
 
   useEffect(() => {
     if (scrollRef.current) {
@@ -147,7 +142,7 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
             <ChatMessage
               message={{
                 role: 'assistant',
-                content: '🤔 Thinking...',
+                content: t.aiChat.thinking,
               }}
             />
           )}
@@ -155,20 +150,20 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
             <ChatMessage
               message={{
                 role: 'assistant',
-                content: '😨 Something went wrong. Please try again.',
+                content: t.aiChat.error,
               }}
             />
           )}
           {!error && messages.length === 0 && (
             <div className="flex h-full items-center justify-center gap-3">
               <Bot />
-              {emptyStateMessage}
+              {t.aiChat.emptyState}
             </div>
           )}
         </div>
         <form onSubmit={handleSubmit} className="m-3 flex gap-1">
           <Button
-            title="Clear chat"
+            title={t.aiChat.clear}
             variant="outline"
             size="icon"
             className="shrink-0"
@@ -184,7 +179,7 @@ export default function AIChatBox({ open, onClose }: AIChatBoxProps) {
             ref={inputRef}
             onFocus={() => setPlaceholder(getRandomPlaceholder())}
           />
-          <Button type="submit">Send</Button>
+          <Button type="submit">{t.aiChat.send}</Button>
         </form>
       </div>
     </div>

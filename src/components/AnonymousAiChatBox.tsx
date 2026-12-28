@@ -8,6 +8,8 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from './ui/button';
 import { Input } from './ui/input';
 
+import { usePathname } from 'next/navigation';
+
 interface AnonymousAIChatBoxProps {
   open: boolean;
   onClose: () => void;
@@ -53,6 +55,31 @@ function getRandomEmptyStateMessage() {
 }
 
 export default function AnonymousAIChatBox({ open, onClose }: AnonymousAIChatBoxProps) {
+  const pathname = usePathname();
+  const [lang, setLang] = useState<'en' | 'ua'>(() => {
+    if (pathname?.startsWith('/uk')) return 'ua';
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('preferred_language');
+      if (stored === 'ua') return 'ua';
+    }
+    return 'en';
+  });
+
+  useEffect(() => {
+    const handleLangChange = () => {
+      const stored = localStorage.getItem('preferred_language');
+      if (stored === 'ua' || pathname?.startsWith('/uk')) {
+        setLang('ua');
+      } else {
+        setLang('en');
+      }
+    };
+    window.addEventListener('languageChange', handleLangChange);
+    return () => window.removeEventListener('languageChange', handleLangChange);
+  }, [pathname]);
+
+  const apiEndpoint = lang === 'ua' ? '/api/anonymous-chat-web-ua' : '/api/anonymous-chat-web-en';
+
   const {
     messages,
     input,
@@ -61,7 +88,7 @@ export default function AnonymousAIChatBox({ open, onClose }: AnonymousAIChatBox
     setMessages,
     isLoading,
     error,
-  } = useChat({ api: 'api/anonymous-chat-web-en' });
+  } = useChat({ api: apiEndpoint });
 
   const inputRef = useRef<HTMLInputElement>(null);
   const scrollRef = useRef<HTMLDivElement>(null);

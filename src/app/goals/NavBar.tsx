@@ -4,6 +4,7 @@ import logo from '@/assets/logo-no-bg.png';
 import AddEditGoalDialog from '@/components/AddEditGoalDialog';
 import AIChatButton from '@/components/AIChatButton';
 import ThemeToggleButton from '@/components/ThemeToggleButton';
+import LanguageSwitcher from '@/components/LanguageSwitcher';
 import { Button } from '@/components/ui/button';
 import { UserButton } from '@clerk/nextjs';
 import { dark } from '@clerk/themes';
@@ -11,6 +12,7 @@ import { Plus } from 'lucide-react';
 import { useTheme } from 'next-themes';
 import Image from 'next/image';
 import Link from 'next/link';
+import { useLanguage } from '@/lib/useLanguage';
 import { useState } from 'react';
 import { APP_NAME } from '../../../constants';
 
@@ -19,6 +21,7 @@ const AVATAR_SIZE = '2.5rem';
 
 export default function NavBar() {
   const { theme } = useTheme();
+  const { t } = useLanguage();
 
   const [showAddEditGoalDialog, setShowAddEditGoalDialog] = useState(false);
 
@@ -46,9 +49,10 @@ export default function NavBar() {
               }}
             />
             <ThemeToggleButton />
+            <LanguageSwitcher className="mx-2" />
             <Button onClick={() => setShowAddEditGoalDialog(true)}>
               <Plus size={20} className="mr-2" />
-              Add Goal
+              {t.nav.addGoal}
             </Button>
             <AIChatButton />
           </div>

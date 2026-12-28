@@ -3,6 +3,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import logo from '@/assets/logo-no-bg.png';
 import { APP_NAME, SITE_URL } from '../../../../constants';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { Button } from '@/components/ui/button';
 import {
@@ -76,23 +77,7 @@ export default function UkrainianAiLifeCoachPage() {
       />
 
       <div className="min-h-screen flex flex-col justify-between bg-background">
-        <header className="border-b bg-card/50 backdrop-blur sticky top-0 z-10">
-          <div className="container mx-auto px-4 py-3 flex items-center justify-between">
-            <Link href="/uk" className="flex items-center gap-3 group">
-              <Image
-                src={logo}
-                alt={`${APP_NAME} логотип`}
-                width={40}
-                height={40}
-                className="transition group-hover:scale-105"
-              />
-              <span className="font-bold text-lg tracking-tight">{APP_NAME}</span>
-            </Link>
-            <Button size="sm" asChild>
-              <Link href="/goals">Переглянути цілі</Link>
-            </Button>
-          </div>
-        </header>
+        <Header lang="ua" currentPath="/uk/ai-life-coach" />
 
         <main className="container mx-auto max-w-3xl px-4 py-10 flex-grow space-y-8">
           <nav aria-label="Хлібні крихти" className="text-sm text-muted-foreground">
@@ -231,7 +216,7 @@ export default function UkrainianAiLifeCoachPage() {
           </article>
         </main>
 
-        <Footer lang="ua" />
+        <Footer lang="ua" currentPath="/uk/ai-life-coach" />
       </div>
     </>
   );

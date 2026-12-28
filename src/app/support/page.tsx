@@ -5,6 +5,7 @@ import { APP_NAME, DEVELOPER_DOMAIN } from '../../../constants';
 import Link from 'next/link';
 import Image from 'next/image';
 import logo from '../../assets/logo.png';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { constructMetadata } from '@/lib/seo';
 
@@ -18,19 +19,9 @@ export const metadata: Metadata = constructMetadata({
 export default function Page() {
   return (
     <div className="min-h-screen flex flex-col justify-between bg-background">
+      <Header lang="en" currentPath="/support" />
       <section className="space-y-6">
-        <div className="flex justify-start px-1 absolute left-1 top-2 sm:left-4 sm:top-4 sm:px-8">
-          <Link href="/">
-            <Image
-              src={logo}
-              alt={`${APP_NAME} Logo`}
-              width={50}
-              height={50}
-              className="rounded-full transition hover:opacity-80"
-            />
-          </Link>
-        </div>
-        <div className="container mx-auto p-4 mt-6 space-y-6 pt-4 sm:pt-0 max-w-4xl">
+        <div className="container mx-auto p-4 space-y-6 max-w-4xl">
           <div className="space-y-3 mt-8">
             <H1>Support for &quot;{APP_NAME}&quot; App</H1>
             <p className="text-muted-foreground">
@@ -116,7 +107,7 @@ export default function Page() {
           </div>
         </div>
       </section>
-      <Footer lang="en" />
+      <Footer lang="en" currentPath="/support" />
     </div>
   );
 }

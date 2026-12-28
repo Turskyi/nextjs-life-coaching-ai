@@ -6,6 +6,7 @@ import { redirect } from 'next/navigation';
 import { APP_NAME } from '../../../constants';
 import { auth } from '@clerk/nextjs/server';
 import AnonymousAIChatButton from '@/components/AnonymousAiChatButton';
+import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import {
   constructMetadata,
@@ -73,6 +74,8 @@ export default function UkrainianHome() {
       />
 
       <main className="flex min-h-screen flex-col justify-between gap-10">
+        <Header lang="ua" currentPath="/uk" />
+
         {/* Hero Section */}
         <div className="flex min-h-screen flex-col items-center justify-center gap-5 px-4 text-center py-12">
           <div className="flex items-center gap-4">
@@ -248,7 +251,7 @@ export default function UkrainianHome() {
           </section>
         </div>
 
-        <Footer lang="ua" />
+        <Footer lang="ua" currentPath="/uk" />
       </main>
     </>
   );
