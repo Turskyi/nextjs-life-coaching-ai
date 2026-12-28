@@ -54,30 +54,36 @@ function getRandomEmptyStateMessage() {
   ];
 }
 
+import { translations } from '@/lib/translations';
+
 export default function AnonymousAIChatBox({ open, onClose }: AnonymousAIChatBoxProps) {
   const pathname = usePathname();
   const [lang, setLang] = useState<'en' | 'ua'>(() => {
-    if (pathname?.startsWith('/uk')) return 'ua';
     if (typeof window !== 'undefined') {
       const stored = localStorage.getItem('preferred_language');
-      if (stored === 'ua') return 'ua';
+      if (stored === 'ua' || stored === 'en') return stored as 'en' | 'ua';
     }
+    if (pathname?.startsWith('/uk')) return 'ua';
     return 'en';
   });
 
   useEffect(() => {
     const handleLangChange = () => {
-      const stored = localStorage.getItem('preferred_language');
-      if (stored === 'ua' || pathname?.startsWith('/uk')) {
+      const stored = typeof window !== 'undefined' ? localStorage.getItem('preferred_language') : null;
+      if (stored === 'ua' || stored === 'en') {
+        setLang(stored as 'en' | 'ua');
+      } else if (pathname?.startsWith('/uk')) {
         setLang('ua');
       } else {
         setLang('en');
       }
     };
+    handleLangChange();
     window.addEventListener('languageChange', handleLangChange);
     return () => window.removeEventListener('languageChange', handleLangChange);
   }, [pathname]);
 
+  const t = translations[lang] || translations.en;
   const apiEndpoint = lang === 'ua' ? '/api/anonymous-chat-web-ua' : '/api/anonymous-chat-web-en';
 
   const {
@@ -135,7 +141,7 @@ export default function AnonymousAIChatBox({ open, onClose }: AnonymousAIChatBox
             <ChatMessage
               message={{
                 role: 'assistant',
-                content: '🤔 Thinking...',
+                content: t.aiChat.thinking,
               }}
             />
           )}
@@ -143,20 +149,20 @@ export default function AnonymousAIChatBox({ open, onClose }: AnonymousAIChatBox
             <ChatMessage
               message={{
                 role: 'assistant',
-                content: '😨 Something went wrong. Please try again.',
+                content: t.aiChat.error,
               }}
             />
           )}
           {!error && messages.length === 0 && (
             <div className="flex h-full items-center justify-center gap-3">
               <Bot />
-              {emptyStateMessage}
+              {t.aiChat.emptyState}
             </div>
           )}
         </div>
         <form onSubmit={handleSubmit} className="m-3 flex gap-1">
           <Button
-            title="Clear chat"
+            title={t.aiChat.clear}
             variant="outline"
             size="icon"
             className="shrink-0"
@@ -172,7 +178,7 @@ export default function AnonymousAIChatBox({ open, onClose }: AnonymousAIChatBox
             ref={inputRef}
             onFocus={() => setPlaceholder(getRandomPlaceholder())}
           />
-          <Button type="submit">Send</Button>
+          <Button type="submit">{t.aiChat.send}</Button>
         </form>
       </div>
     </div>

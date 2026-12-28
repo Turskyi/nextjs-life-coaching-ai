@@ -19,19 +19,27 @@ export default function LanguageSwitcher({
   const isPathUa = pathname.startsWith('/uk');
 
   const [lang, setLang] = useState<'en' | 'ua'>(() => {
-    if (isPathUa) return 'ua';
-    if (initialLang) return initialLang;
-    return 'en';
+    if (pathname === '/goals') {
+      if (typeof window !== 'undefined') {
+        const stored = localStorage.getItem('preferred_language') as 'en' | 'ua' | null;
+        if (stored === 'ua' || stored === 'en') return stored;
+      }
+      if (initialLang) return initialLang;
+      return 'en';
+    }
+    return isPathUa ? 'ua' : 'en';
   });
 
   useEffect(() => {
-    if (isPathUa) {
-      setLang('ua');
-    } else if (typeof window !== 'undefined') {
-      const stored = localStorage.getItem('preferred_language') as 'en' | 'ua' | null;
-      if (stored === 'ua' || stored === 'en') {
-        setLang(stored);
+    if (pathname === '/goals') {
+      if (typeof window !== 'undefined') {
+        const stored = localStorage.getItem('preferred_language') as 'en' | 'ua' | null;
+        if (stored === 'ua' || stored === 'en') {
+          setLang(stored);
+        }
       }
+    } else {
+      setLang(isPathUa ? 'ua' : 'en');
     }
   }, [pathname, isPathUa]);
 
