@@ -12,6 +12,7 @@ const isPublicRoute = createRouteMatcher([
   '/uk/ai-life-coach',
   '/privacy-android',
   '/privacy',
+  '/uk/privacy',
   '/support',
   '/uk/support',
   '/about',

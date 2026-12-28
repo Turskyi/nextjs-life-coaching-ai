@@ -119,6 +119,18 @@ export async function GET() {
     <lastmod>${LAST_MODIFIED}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="${SITE_URL}/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/privacy" />
+  </url>
+  <url>
+    <loc>${SITE_URL}/uk/privacy</loc>
+    <lastmod>${LAST_MODIFIED}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/privacy" />
+    <xhtml:link rel="alternate" hreflang="uk" href="${SITE_URL}/uk/privacy" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/privacy" />
   </url>
   <url>
     <loc>${SITE_URL}/privacy-android</loc>
