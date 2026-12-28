@@ -133,6 +133,24 @@ export async function GET() {
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/privacy" />
   </url>
   <url>
+    <loc>${SITE_URL}/instruction</loc>
+    <lastmod>${LAST_MODIFIED}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/instruction" />
+    <xhtml:link rel="alternate" hreflang="uk" href="${SITE_URL}/uk/instruction" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/instruction" />
+  </url>
+  <url>
+    <loc>${SITE_URL}/uk/instruction</loc>
+    <lastmod>${LAST_MODIFIED}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/instruction" />
+    <xhtml:link rel="alternate" hreflang="uk" href="${SITE_URL}/uk/instruction" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/instruction" />
+  </url>
+  <url>
     <loc>${SITE_URL}/privacy-android</loc>
     <lastmod>${LAST_MODIFIED}</lastmod>
     <changefreq>monthly</changefreq>

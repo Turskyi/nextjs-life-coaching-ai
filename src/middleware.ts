@@ -18,6 +18,7 @@ const isPublicRoute = createRouteMatcher([
   '/about',
   '/uk/about',
   '/instruction',
+  '/uk/instruction',
   '/account-deleted',
   '/sign-in(.*)',
   '/sign-up(.*)',
