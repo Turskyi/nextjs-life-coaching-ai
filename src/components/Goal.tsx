@@ -24,6 +24,11 @@ export default function Goal({ goal }: GoalProps) {
     wasUpdated ? goal.updatedAt : goal.createdAt
   ).toDateString();
 
+  // Clean up markdown formatting (e.g. bold **text**) for clean card UI display
+  const cleanContent = goal.content
+    ? goal.content.replace(/\*\*(.*?)\*\*/g, '$1').replace(/\*(.*?)\*/g, '$1')
+    : '';
+
   return (
     <>
       <Card
@@ -38,7 +43,7 @@ export default function Goal({ goal }: GoalProps) {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <p className="whitespace-pre-line">{goal.content}</p>
+          <p className="whitespace-pre-line">{cleanContent}</p>
         </CardContent>
       </Card>
       <AddEditGoalDialog

@@ -9,7 +9,8 @@ import { getGroqChatStream } from './groq';
 import { getMistralChatStream } from './mistral';
 import { getGeminiChatStream } from './gemini';
 import { AI_MODELS } from './models';
-import { handleGoalCreationInChat } from './services/goals';
+import { extractGoalFromMessage } from './services/aiGoalExtractor';
+import { createGoal } from './services/goals';
 
 export async function generateChatResponse(messages: any[], userId?: string) {
   const data = new StreamData();
@@ -23,40 +24,46 @@ export async function generateChatResponse(messages: any[], userId?: string) {
 
     if (lastUserMessage && typeof lastUserMessage === 'string') {
       try {
-        const creationResult = await handleGoalCreationInChat(
-          lastUserMessage,
-          userId,
-        );
+        const extraction = await extractGoalFromMessage(lastUserMessage);
 
-        if (creationResult.goalCreated && creationResult.goal) {
+        if (extraction.createGoal && extraction.title) {
+          const createdGoal = await createGoal({
+            title: extraction.title,
+            content: extraction.content,
+            userId,
+          });
+
           data.append({
             goalCreated: true,
             goal: {
-              id: creationResult.goal.id,
-              title: creationResult.goal.title,
-              content: creationResult.goal.content,
-              userId: creationResult.goal.userId,
-              createdAt: creationResult.goal.createdAt.toISOString(),
-              updatedAt: creationResult.goal.updatedAt.toISOString(),
+              id: createdGoal.id,
+              title: createdGoal.title,
+              content: createdGoal.content,
+              userId: createdGoal.userId,
+              createdAt: createdGoal.createdAt.toISOString(),
+              updatedAt: createdGoal.updatedAt.toISOString(),
             },
           });
 
-          if (creationResult.systemNote) {
-            const systemMsgIndex = preparedMessages.findIndex(
-              (m: any) => m.role === 'system',
-            );
-            if (systemMsgIndex !== -1) {
-              preparedMessages[systemMsgIndex] = {
-                ...preparedMessages[systemMsgIndex],
-                content:
-                  preparedMessages[systemMsgIndex].content +
-                  creationResult.systemNote,
-              };
-            }
+          const systemMsgIndex = preparedMessages.findIndex(
+            (m: any) => m.role === 'system',
+          );
+          const systemNote = `\n\n[SYSTEM NOTICE: A new goal has just been created and saved for the user:\nTitle: "${createdGoal.title}"\nDescription/Ideas: "${createdGoal.content}"\nWarmly confirm this goal and its description to the user in your coaching response.]`;
+
+          if (systemMsgIndex !== -1) {
+            preparedMessages[systemMsgIndex] = {
+              ...preparedMessages[systemMsgIndex],
+              content: preparedMessages[systemMsgIndex].content + systemNote,
+            };
+          } else {
+            preparedMessages.unshift({
+              role: 'system',
+              content: systemNote,
+            });
           }
         }
       } catch (err) {
-        console.error('Error handling goal creation in chat:', err);
+        console.error('Error handling AI goal extraction in chat:', err);
       }
     }
   }
