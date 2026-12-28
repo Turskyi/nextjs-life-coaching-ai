@@ -1,10 +1,14 @@
 import { SignIn } from "@clerk/nextjs";
 import { Metadata } from "next";
 import { APP_NAME } from '../../../../constants';
+import { constructMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = constructMetadata({
   title: `${APP_NAME} - Sign In`,
-};
+  description: 'Sign in to access your goals.',
+  path: '/sign-in',
+  noindex: true,
+});
 
 export default function SignInPage() {
   return (

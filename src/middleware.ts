@@ -1,7 +1,15 @@
 import { clerkMiddleware, createRouteMatcher } from '@clerk/nextjs/server';
+import { NextResponse } from 'next/server';
 
 const isPublicRoute = createRouteMatcher([
   '/',
+  '/uk',
+  '/what-is-life-coaching',
+  '/uk/what-is-life-coaching',
+  '/life-coaching-questions',
+  '/uk/life-coaching-questions',
+  '/ai-life-coach',
+  '/uk/ai-life-coach',
   '/privacy-android',
   '/privacy',
   '/support',
@@ -24,12 +32,24 @@ const isPublicRoute = createRouteMatcher([
   '/api/anonymous-chat-ios-ua',
   '/api/goals',
   '/api/delete-user',
+  '/sitemap.xml',
+  '/robots.txt',
+  '/og-image.png',
 ]);
 
 export default clerkMiddleware((auth, request) => {
   if (!isPublicRoute(request)) {
     auth().protect();
   }
+
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-pathname', request.nextUrl.pathname);
+
+  return NextResponse.next({
+    request: {
+      headers: requestHeaders,
+    },
+  });
 });
 
 export const config = {
