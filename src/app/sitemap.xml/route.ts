@@ -97,6 +97,24 @@ export async function GET() {
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/support" />
   </url>
   <url>
+    <loc>${SITE_URL}/about</loc>
+    <lastmod>${LAST_MODIFIED}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/about" />
+    <xhtml:link rel="alternate" hreflang="uk" href="${SITE_URL}/uk/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/about" />
+  </url>
+  <url>
+    <loc>${SITE_URL}/uk/about</loc>
+    <lastmod>${LAST_MODIFIED}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="${SITE_URL}/about" />
+    <xhtml:link rel="alternate" hreflang="uk" href="${SITE_URL}/uk/about" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_URL}/about" />
+  </url>
+  <url>
     <loc>${SITE_URL}/privacy</loc>
     <lastmod>${LAST_MODIFIED}</lastmod>
     <changefreq>monthly</changefreq>
@@ -104,12 +122,6 @@ export async function GET() {
   </url>
   <url>
     <loc>${SITE_URL}/privacy-android</loc>
-    <lastmod>${LAST_MODIFIED}</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>${SITE_URL}/about</loc>
     <lastmod>${LAST_MODIFIED}</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
