@@ -10,7 +10,7 @@ import Footer from '@/components/Footer';
 import { constructMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `Support | ${APP_NAME}`,
+  title: 'Support',
   description: `Get help and support for ${APP_NAME}. Contact details, FAQ, and account management instructions.`,
   path: '/support',
   lang: 'en',

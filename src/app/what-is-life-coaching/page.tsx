@@ -13,7 +13,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `What Is Life Coaching? How It Works | ${APP_NAME}`,
+  title: 'What Is Life Coaching? How It Works',
   description:
     'Discover what life coaching is, how non-directive coaching conversations operate, suitable topics, key differences from therapy, and how AI coaching fits in.',
   path: '/what-is-life-coaching',

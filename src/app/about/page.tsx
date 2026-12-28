@@ -15,7 +15,7 @@ import Footer from '@/components/Footer';
 import { constructMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `About | ${APP_NAME}`,
+  title: 'About',
   description: `Learn about ${APP_NAME}, a free AI-powered app that helps you explore your goals, find direction, and gain clarity.`,
   path: '/about',
   lang: 'en',

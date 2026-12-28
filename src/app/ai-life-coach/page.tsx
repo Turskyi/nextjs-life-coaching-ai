@@ -14,7 +14,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `AI Life Coach - Coaching Questions and Goals | ${APP_NAME}`,
+  title: 'AI Life Coach - Coaching Questions and Goals',
   description:
     'Discover how an AI life coach helps you clarify goals, ask insightful daily reflection questions, keep track of personal progress, and maintain focus.',
   path: '/ai-life-coach',

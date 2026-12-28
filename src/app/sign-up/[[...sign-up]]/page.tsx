@@ -4,7 +4,7 @@ import { APP_NAME } from '../../../../constants';
 import { constructMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = constructMetadata({
-  title: `${APP_NAME} - Sign Up`,
+  title: 'Sign Up',
   description: 'Create an account to save your goals.',
   path: '/sign-up',
   noindex: true,

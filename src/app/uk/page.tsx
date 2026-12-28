@@ -19,7 +19,7 @@ import { Metadata } from 'next';
 const GOALS_PATH = '/goals';
 
 export const metadata: Metadata = constructMetadata({
-  title: `Лайф-коучинг - AI-коуч для ваших цілей | ${APP_NAME}`,
+  title: 'Лайф-коучинг - AI-коуч для ваших цілей',
   description:
     'Безкоштовний AI лайф-коуч для постановки цілей, щотижневої рефлексії та подолання викликів за допомогою влучних коучингових запитань.',
   path: '/uk',

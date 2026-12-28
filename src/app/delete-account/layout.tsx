@@ -3,7 +3,7 @@ import { APP_NAME } from '../../../constants';
 import { constructMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `Delete Account | ${APP_NAME}`,
+  title: 'Delete Account',
   description: 'Delete your account and associated data.',
   path: '/delete-account',
   noindex: true,

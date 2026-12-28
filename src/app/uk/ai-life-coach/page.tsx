@@ -14,7 +14,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `AI лайф-коуч - запитання, цілі та рефлексія | ${APP_NAME}`,
+  title: 'AI лайф-коуч - запитання, цілі та рефлексія',
   description:
     'Як штучний інтелект допомагає структурувати цілі, ставити щоденні запитання для рефлексії та досягати ясності в особистому житті та кар’єрі.',
   path: '/uk/ai-life-coach',

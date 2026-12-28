@@ -13,7 +13,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `Що таке лайф-коучинг і як він працює | ${APP_NAME}`,
+  title: 'Що таке лайф-коучинг і як він працює',
   description:
     'Дізнайтеся, що таке лайф-коучинг, як проходять коучингові сесії, які теми можна вирішувати та чим коучинг відрізняється від психотерапії.',
   path: '/uk/what-is-life-coaching',

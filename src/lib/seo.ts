@@ -45,18 +45,7 @@ export function constructMetadata({
   noindex = false,
 }: MetadataOptions): Metadata {
   const canonicalUrl = `${SITE_URL}${path === '/' ? '' : path}`;
-
-  if (noindex) {
-    return {
-      metadataBase: new URL(SITE_URL),
-      title,
-      description,
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
-  }
+  const ogTitle = title.endsWith(APP_NAME) ? title : `${title} | ${APP_NAME}`;
 
   // Derive equivalent EN and UK paths for hreflang
   const { enPath, ukPath } = getLanguageEquivalents(path);
@@ -76,12 +65,11 @@ export function constructMetadata({
         'x-default': enUrl,
       },
     },
-    robots: {
-      index: true,
-      follow: true,
-    },
+    robots: noindex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       url: canonicalUrl,
       siteName: APP_NAME,
@@ -92,13 +80,13 @@ export function constructMetadata({
           url: `${SITE_URL}/og-image.png`,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: ogTitle,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: ogTitle,
       description,
       images: [`${SITE_URL}/og-image.png`],
     },

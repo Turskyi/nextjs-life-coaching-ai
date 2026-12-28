@@ -2,12 +2,6 @@ import Goal from '@/components/Goal';
 import EmptyGoalsMessage from '@/components/EmptyGoalsMessage';
 import prisma from '@/lib/db/prisma';
 import { auth } from '@clerk/nextjs/server';
-import { Metadata } from 'next';
-import { APP_NAME } from '../../../constants';
-
-export const metadata: Metadata = {
-  title: `${APP_NAME} - Goals`,
-};
 
 export default async function GoalsPage() {
   const { userId } = auth();

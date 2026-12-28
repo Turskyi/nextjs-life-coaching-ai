@@ -10,7 +10,7 @@ import Footer from '@/components/Footer';
 import { constructMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `Privacy Policy | ${APP_NAME}`,
+  title: 'Privacy Policy',
   description: `Privacy Policy for ${APP_NAME} website and mobile application. Learn how we handle your data with full transparency and security.`,
   path: '/privacy',
   lang: 'en',

@@ -13,7 +13,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `Life Coaching Questions for Goals and Reflection | ${APP_NAME}`,
+  title: 'Life Coaching Questions for Goals and Reflection',
   description:
     'Explore powerful life coaching questions grouped by goal setting, weekly review, decision making, habit building, career progress, and personal relationships.',
   path: '/life-coaching-questions',

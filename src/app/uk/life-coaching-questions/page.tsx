@@ -13,7 +13,7 @@ import {
 } from '@/lib/seo';
 
 export const metadata: Metadata = constructMetadata({
-  title: `Запитання для лайф-коучингу: цілі та рефлексія | ${APP_NAME}`,
+  title: 'Запитання для лайф-коучингу: цілі та рефлексія',
   description:
     'Добірка ефективних коучингових запитань для постановки цілей, щотижневого аналізу, прийняття рішень, формування звичок і кар’єрного зростання.',
   path: '/uk/life-coaching-questions',
