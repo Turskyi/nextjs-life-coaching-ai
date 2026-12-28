@@ -13,6 +13,7 @@ const isPublicRoute = createRouteMatcher([
   '/privacy-android',
   '/privacy',
   '/support',
+  '/uk/support',
   '/about',
   '/instruction',
   '/account-deleted',
